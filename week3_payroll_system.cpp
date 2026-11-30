@@ -2,47 +2,37 @@
 #include <string>
 using namespace std;
 
-// Global variables - ili functions zote zizitumie
-string employeeName;
-double basicSalary, overtimeHours, overtimePay, netSalary;
-const double RATE_PER_HOUR = 500; // Rate per hour
-
-// i. Get details
-void getEmployeeDetails() {
-    cout << "Enter Employee Name: ";
-    cin >> employeeName;
-    cout << "Enter Basic Salary: ";
-    cin >> basicSalary;
-    cout << "Enter Overtime Hours: ";
-    cin >> overtimeHours;
-}
-
-// ii. Calculate Overtime Pay = Hours * Rate
-void calculateOvertimePay() {
-    overtimePay = overtimeHours * RATE_PER_HOUR;
-}
-
-// iii. Calculate Net Salary = Basic + Overtime
-void calculateNetSalary() {
-    netSalary = basicSalary + overtimePay;
-}
-
-// iv. Display Payslip
-void displayPayslip() {
-    cout << "\n===== PAYSLIP =====\n";
-    cout << "Employee Name: " << employeeName << endl;
-    cout << "Basic Salary: " << basicSalary << endl;
-    cout << "Overtime Hours: " << overtimeHours << endl;
-    cout << "Overtime Pay: " << overtimePay << endl;
-    cout << "Net Salary: " << netSalary << endl;
-    cout << "===================\n";
-}
-
-// v. Main - calls all functions in order
 int main() {
-    getEmployeeDetails();
-    calculateOvertimePay();
-    calculateNetSalary();
-    displayPayslip();
+    string studentName;
+    int age;
+    double score;
+
+    // i. Input details
+    cout << "Enter Student Name: ";
+    getline(cin, studentName);
+    cout << "Enter Age: ";
+    cin >> age;
+    cout << "Enter Exam Score: ";
+    cin >> score;
+
+    // ii. Nested if to decide admission
+    cout << "\n------ ADMISSION RESULT ------" << endl;
+    cout << "Student Name: " << studentName << endl;
+    cout << "Age: " << age << endl;
+    cout << "Score: " << score << endl;
+
+    if (age >= 18) {
+        // Age is OK, now check score
+        if (score >= 50) {
+            cout << "Decision: Admitted" << endl;
+        } else {
+            cout << "Decision: Not Admitted: Low Score" << endl;
+        }
+    } else {
+        // Underage
+        cout << "Decision: Not Admitted: Underage" << endl;
+    }
+    cout << "------------------------------" << endl;
+
     return 0;
 }
